@@ -1,66 +1,56 @@
-/**
- * Canonical customer record used throughout the dashboard.
- * Mirrors the well-known "Bank Customer Churn" dataset schema
- * (Churn_Modelling.csv) so real-world uploads work out of the box.
- */
-export interface Customer {
-  customerId: string;
+export interface ScoredCustomer {
+  id: number;
   surname: string;
-  creditScore: number;
   geography: string;
   gender: string;
   age: number;
+  creditScore: number;
   tenure: number;
   balance: number;
-  numOfProducts: number;
-  hasCrCard: number; // 0 | 1
-  isActiveMember: number; // 0 | 1
-  estimatedSalary: number;
-  /** Ground-truth label: 1 = churned (exited), 0 = retained. */
-  exited: number;
+  numProducts: number;
+  hasCrCard: boolean;
+  isActive: boolean;
+  salary: number;
+  churned: boolean;
+  split: "train" | "test";
+  ageBand: string;
+  balanceTier: string;
+  prob: number;
+  risk: "High" | "Medium" | "Low";
 }
 
-/** A customer enriched with the model's risk score and prediction. */
-export interface ScoredCustomer extends Customer {
-  riskScore: number; // 0..1 probability of churn
-  predicted: number; // 0 | 1
-  riskBand: "Low" | "Medium" | "High";
+export interface Metrics {
+  generatedAt: string;
+  dataset: { name: string; rows: number; duplicateIds: number; rowsWithNulls: number; churnRate: number; train: number; test: number; features: number };
+  featureSelection: {
+    candidates: number;
+    selected: { feature: string; label: string }[];
+    dropped: { feature: string; label: string }[];
+    log: { removed: string; cvAuc: number }[];
+  };
+  model: { algorithm: string; k: number; weighting: string; distance: string; threshold: number; cvAuc: number; cvAucStd: number; folds: number };
+  test: {
+    tp: number; fp: number; tn: number; fn: number;
+    accuracy: number; precision: number; recall: number; specificity: number; f1: number; balancedAccuracy: number;
+    rocAuc: number; prAuc: number; logLoss: number; brier: number;
+  };
+  baselines: { name: string; rocAuc: number; accuracy: number; f1: number; recall: number; precision: number }[];
+  cvCurve: { k: number; uniform: number; distance: number }[];
+  roc: { fpr: number; tpr: number }[];
+  pr: { recall: number; precision: number }[];
+  gains: { decile: number; population: number; captured: number; lift: number; rate: number }[];
+  calibration: { bin: string; predicted: number; observed: number; n: number }[];
+  importance: { feature: string; label: string; drop: number; std: number }[];
+  business: {
+    customers: number; churnRate: number; churned: number; totalBalance: number; churnedBalance: number;
+    expectedBalanceAtRisk: number; highRiskCount: number; highRiskBalance: number; mediumRiskCount: number;
+    top20Capture: number; top20Lift: number; top10Precision: number;
+  };
 }
 
-export interface ConfusionMatrix {
-  truePositive: number;
-  trueNegative: number;
-  falsePositive: number;
-  falseNegative: number;
-}
-
-export interface ModelMetrics {
-  accuracy: number;
-  precision: number;
-  recall: number;
-  f1: number;
-  specificity: number;
-  auc: number;
-  confusion: ConfusionMatrix;
-}
-
-export interface DatasetMetrics {
-  totalCustomers: number;
-  churnedCustomers: number;
-  retainedCustomers: number;
-  churnRate: number;
-  avgBalance: number;
-  avgCreditScore: number;
-  avgAge: number;
-  avgTenure: number;
-  activeMembers: number;
-  highRiskCount: number;
-  estimatedRevenueAtRisk: number;
-}
-
-export interface BreakdownRow {
-  label: string;
-  total: number;
-  churned: number;
-  churnRate: number;
+export interface Segments {
+  drivers: { dimension: string; segment: string; customers: number; churned: number; churn_rate: number }[];
+  geoAge: { geography: string; age_band: string; customers: number; churn_rate: number }[];
+  valueEngagement: { balance_tier: string; activity: string; customers: number; churn_rate: number; total_balance: number; churned_balance: number | null }[];
+  topRisk: { segment: string; customers: number; churn_rate: number; lift: number; total_balance: number }[];
 }

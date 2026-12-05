@@ -1,0 +1,453 @@
+{
+ "drivers": [
+  {
+   "dimension": "Geography",
+   "segment": "France",
+   "customers": 5014,
+   "churned": 810,
+   "churn_rate": 0.16154766653370561
+  },
+  {
+   "dimension": "Geography",
+   "segment": "Spain",
+   "customers": 2477,
+   "churned": 413,
+   "churn_rate": 0.1667339523617279
+  },
+  {
+   "dimension": "Geography",
+   "segment": "Germany",
+   "customers": 2509,
+   "churned": 814,
+   "churn_rate": 0.32443204463929853
+  },
+  {
+   "dimension": "Gender",
+   "segment": "Female",
+   "customers": 4543,
+   "churned": 1139,
+   "churn_rate": 0.2507153863086066
+  },
+  {
+   "dimension": "Gender",
+   "segment": "Male",
+   "customers": 5457,
+   "churned": 898,
+   "churn_rate": 0.16455928165658787
+  },
+  {
+   "dimension": "Age band",
+   "segment": "40-49",
+   "customers": 2618,
+   "churned": 806,
+   "churn_rate": 0.30786860198624905
+  },
+  {
+   "dimension": "Age band",
+   "segment": "30-39",
+   "customers": 4346,
+   "churned": 473,
+   "churn_rate": 0.10883571099861943
+  },
+  {
+   "dimension": "Age band",
+   "segment": "50-59",
+   "customers": 869,
+   "churned": 487,
+   "churn_rate": 0.5604142692750288
+  },
+  {
+   "dimension": "Age band",
+   "segment": "18-29",
+   "customers": 1641,
+   "churned": 124,
+   "churn_rate": 0.07556368068251067
+  },
+  {
+   "dimension": "Age band",
+   "segment": "60+",
+   "customers": 526,
+   "churned": 147,
+   "churn_rate": 0.279467680608365
+  },
+  {
+   "dimension": "Products held",
+   "segment": "3 products",
+   "customers": 266,
+   "churned": 220,
+   "churn_rate": 0.8270676691729323
+  },
+  {
+   "dimension": "Products held",
+   "segment": "2 products",
+   "customers": 4590,
+   "churned": 348,
+   "churn_rate": 0.07581699346405228
+  },
+  {
+   "dimension": "Products held",
+   "segment": "4 products",
+   "customers": 60,
+   "churned": 60,
+   "churn_rate": 1
+  },
+  {
+   "dimension": "Products held",
+   "segment": "1 product",
+   "customers": 5084,
+   "churned": 1409,
+   "churn_rate": 0.27714398111723054
+  },
+  {
+   "dimension": "Activity",
+   "segment": "Inactive",
+   "customers": 4849,
+   "churned": 1302,
+   "churn_rate": 0.26850897092183956
+  },
+  {
+   "dimension": "Activity",
+   "segment": "Active",
+   "customers": 5151,
+   "churned": 735,
+   "churn_rate": 0.14269073966220153
+  },
+  {
+   "dimension": "Tenure",
+   "segment": "6-8 yrs",
+   "customers": 3020,
+   "churned": 570,
+   "churn_rate": 0.18874172185430463
+  },
+  {
+   "dimension": "Tenure",
+   "segment": "0-2 yrs",
+   "customers": 2496,
+   "churned": 528,
+   "churn_rate": 0.21153846153846154
+  },
+  {
+   "dimension": "Tenure",
+   "segment": "3-5 yrs",
+   "customers": 3010,
+   "churned": 625,
+   "churn_rate": 0.20764119601328904
+  },
+  {
+   "dimension": "Tenure",
+   "segment": "9-10 yrs",
+   "customers": 1474,
+   "churned": 314,
+   "churn_rate": 0.2130257801899593
+  },
+  {
+   "dimension": "Balance tier",
+   "segment": "Zero",
+   "customers": 3617,
+   "churned": 500,
+   "churn_rate": 0.13823610727121924
+  },
+  {
+   "dimension": "Balance tier",
+   "segment": "50k-100k",
+   "customers": 1509,
+   "churned": 300,
+   "churn_rate": 0.1988071570576541
+  },
+  {
+   "dimension": "Balance tier",
+   "segment": "150k+",
+   "customers": 969,
+   "churned": 224,
+   "churn_rate": 0.23116615067079463
+  },
+  {
+   "dimension": "Balance tier",
+   "segment": "100k-150k",
+   "customers": 3830,
+   "churned": 987,
+   "churn_rate": 0.2577023498694517
+  },
+  {
+   "dimension": "Balance tier",
+   "segment": "< 50k",
+   "customers": 75,
+   "churned": 26,
+   "churn_rate": 0.3466666666666667
+  },
+  {
+   "dimension": "Credit band",
+   "segment": "Fair (580-669)",
+   "customers": 3331,
+   "churned": 685,
+   "churn_rate": 0.20564395076553588
+  },
+  {
+   "dimension": "Credit band",
+   "segment": "Poor (<580)",
+   "customers": 2362,
+   "churned": 520,
+   "churn_rate": 0.2201524132091448
+  },
+  {
+   "dimension": "Credit band",
+   "segment": "Excellent (740+)",
+   "customers": 1879,
+   "churned": 380,
+   "churn_rate": 0.20223523150612027
+  },
+  {
+   "dimension": "Credit band",
+   "segment": "Good (670-739)",
+   "customers": 2428,
+   "churned": 452,
+   "churn_rate": 0.18616144975288304
+  }
+ ],
+ "geoAge": [
+  {
+   "geography": "France",
+   "age_band": "18-29",
+   "customers": 866,
+   "churn_rate": 0.05196304849884527
+  },
+  {
+   "geography": "France",
+   "age_band": "30-39",
+   "customers": 2250,
+   "churn_rate": 0.08133333333333333
+  },
+  {
+   "geography": "France",
+   "age_band": "40-49",
+   "customers": 1242,
+   "churn_rate": 0.25523349436392917
+  },
+  {
+   "geography": "France",
+   "age_band": "50-59",
+   "customers": 382,
+   "churn_rate": 0.5157068062827225
+  },
+  {
+   "geography": "France",
+   "age_band": "60+",
+   "customers": 274,
+   "churn_rate": 0.24817518248175183
+  },
+  {
+   "geography": "Germany",
+   "age_band": "18-29",
+   "customers": 372,
+   "churn_rate": 0.12634408602150538
+  },
+  {
+   "geography": "Germany",
+   "age_band": "30-39",
+   "customers": 997,
+   "churn_rate": 0.18856569709127383
+  },
+  {
+   "geography": "Germany",
+   "age_band": "40-49",
+   "customers": 740,
+   "churn_rate": 0.45135135135135135
+  },
+  {
+   "geography": "Germany",
+   "age_band": "50-59",
+   "customers": 277,
+   "churn_rate": 0.7003610108303249
+  },
+  {
+   "geography": "Germany",
+   "age_band": "60+",
+   "customers": 123,
+   "churn_rate": 0.4146341463414634
+  },
+  {
+   "geography": "Spain",
+   "age_band": "18-29",
+   "customers": 403,
+   "churn_rate": 0.0794044665012407
+  },
+  {
+   "geography": "Spain",
+   "age_band": "30-39",
+   "customers": 1099,
+   "churn_rate": 0.09281164695177434
+  },
+  {
+   "geography": "Spain",
+   "age_band": "40-49",
+   "customers": 636,
+   "churn_rate": 0.24371069182389937
+  },
+  {
+   "geography": "Spain",
+   "age_band": "50-59",
+   "customers": 210,
+   "churn_rate": 0.45714285714285713
+  },
+  {
+   "geography": "Spain",
+   "age_band": "60+",
+   "customers": 129,
+   "churn_rate": 0.21705426356589147
+  }
+ ],
+ "valueEngagement": [
+  {
+   "balance_tier": "Zero",
+   "activity": "Active",
+   "customers": 1873,
+   "churn_rate": 0.09610250934329952,
+   "total_balance": 0,
+   "churned_balance": 0
+  },
+  {
+   "balance_tier": "50k-100k",
+   "activity": "Active",
+   "customers": 795,
+   "churn_rate": 0.13584905660377358,
+   "total_balance": 66142194.71000009,
+   "churned_balance": 8954239.439999998
+  },
+  {
+   "balance_tier": "100k-150k",
+   "activity": "Active",
+   "customers": 1958,
+   "churn_rate": 0.18386108273748722,
+   "total_balance": 242128251.1699996,
+   "churned_balance": 44299592.62000002
+  },
+  {
+   "balance_tier": "150k+",
+   "activity": "Active",
+   "customers": 485,
+   "churn_rate": 0.16288659793814433,
+   "total_balance": 80951179.48999996,
+   "churned_balance": 13551203.280000003
+  },
+  {
+   "balance_tier": "< 50k",
+   "activity": "Inactive",
+   "customers": 35,
+   "churn_rate": 0.5142857142857142,
+   "total_balance": 1345890.8,
+   "churned_balance": 656207.8500000001
+  },
+  {
+   "balance_tier": "150k+",
+   "activity": "Inactive",
+   "customers": 484,
+   "churn_rate": 0.29958677685950413,
+   "total_balance": 80646692.15000007,
+   "churned_balance": 24499598.310000002
+  },
+  {
+   "balance_tier": "Zero",
+   "activity": "Inactive",
+   "customers": 1744,
+   "churn_rate": 0.1834862385321101,
+   "total_balance": 0,
+   "churned_balance": 0
+  },
+  {
+   "balance_tier": "100k-150k",
+   "activity": "Inactive",
+   "customers": 1872,
+   "churn_rate": 0.3349358974358974,
+   "total_balance": 231618738.57000002,
+   "churned_balance": 77139296.79000004
+  },
+  {
+   "balance_tier": "50k-100k",
+   "activity": "Inactive",
+   "customers": 714,
+   "churn_rate": 0.2689075630252101,
+   "total_balance": 60413271.890000015,
+   "churned_balance": 16172323.870000005
+  },
+  {
+   "balance_tier": "< 50k",
+   "activity": "Active",
+   "customers": 40,
+   "churn_rate": 0.2,
+   "total_balance": 1612674.0999999994,
+   "churned_balance": 315632.47
+  }
+ ],
+ "topRisk": [
+  {
+   "segment": "Inactive · 3 products",
+   "customers": 153,
+   "churn_rate": 0.8823529411764706,
+   "lift": 4.331629559040111,
+   "total_balance": 12237966.120000001
+  },
+  {
+   "segment": "50-59 · Inactive",
+   "customers": 373,
+   "churn_rate": 0.8123324396782842,
+   "lift": 3.9878863018079733,
+   "total_balance": 33016034
+  },
+  {
+   "segment": "Germany · 50-59",
+   "customers": 277,
+   "churn_rate": 0.7003610108303249,
+   "lift": 3.4381983840467596,
+   "total_balance": 33540038.279999997
+  },
+  {
+   "segment": "50-59 · 1 product",
+   "customers": 537,
+   "churn_rate": 0.6405959031657356,
+   "lift": 3.1448007028263896,
+   "total_balance": 50811243.519999996
+  },
+  {
+   "segment": "50-59 · Female",
+   "customers": 421,
+   "churn_rate": 0.6294536817102138,
+   "lift": 3.0901015302415993,
+   "total_balance": 34913765.10999999
+  },
+  {
+   "segment": "France · 50-59",
+   "customers": 382,
+   "churn_rate": 0.5157068062827225,
+   "lift": 2.531697625344735,
+   "total_balance": 24845271.12
+  },
+  {
+   "segment": "50-59 · Male",
+   "customers": 448,
+   "churn_rate": 0.4955357142857143,
+   "lift": 2.4326741005680623,
+   "total_balance": 37763261.91
+  },
+  {
+   "segment": "Spain · 50-59",
+   "customers": 210,
+   "churn_rate": 0.45714285714285713,
+   "lift": 2.2441966477312576,
+   "total_balance": 14291717.620000001
+  },
+  {
+   "segment": "Germany · 40-49",
+   "customers": 740,
+   "churn_rate": 0.45135135135135135,
+   "lift": 2.2157651023630405,
+   "total_balance": 88587463.51
+  },
+  {
+   "segment": "Germany · 1 product",
+   "customers": 1349,
+   "churn_rate": 0.4284655300222387,
+   "lift": 2.1034144821906664,
+   "total_balance": 161702374.66
+  }
+ ]
+}

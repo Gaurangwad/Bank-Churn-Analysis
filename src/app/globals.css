@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body { background: #0a0e17; }
+body { @apply font-sans text-ink antialiased; font-feature-settings: "cv11", "ss01"; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+@layer components {
+  .card { @apply rounded-xl border border-line bg-panel; }
+  .card-pad { @apply p-5; }
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.12em] text-muted; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-panel2 px-2.5 py-1 text-xs text-muted; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition; }
+  .btn-primary { @apply btn bg-brand text-white hover:bg-brand-soft hover:text-bg; }
+  .btn-ghost { @apply btn border border-line text-ink hover:border-brand/60 hover:bg-panel2; }
+  .input { @apply w-full rounded-lg border border-line bg-panel2 px-3 py-2 text-sm text-ink outline-none placeholder:text-faint focus:border-brand; }
+  .th { @apply px-3 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-muted; }
+  .td { @apply px-3 py-2.5 text-sm; }
+}
+
+/* Recharts polish */
+.recharts-cartesian-grid line { stroke: #1e2738; }
+.recharts-text { fill: #8b97ab; font-size: 11px; }
+.recharts-tooltip-wrapper { outline: none; }
+pre::-webkit-scrollbar, .scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+pre::-webkit-scrollbar-thumb, .scroll::-webkit-scrollbar-thumb { background: #2a3550; border-radius: 8px; }

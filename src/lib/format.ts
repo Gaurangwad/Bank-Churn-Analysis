@@ -1,21 +1,11 @@
-export const pct = (v: number, digits = 1) => `${(v * 100).toFixed(digits)}%`;
-
-export const compactCurrency = (v: number) =>
-  new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    notation: "compact",
-    maximumFractionDigits: 1,
-  }).format(v);
-
-export const currency = (v: number) =>
-  new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  }).format(v);
-
-export const number = (v: number) => new Intl.NumberFormat("en-US").format(Math.round(v));
-
-export const decimal = (v: number, digits = 1) =>
-  new Intl.NumberFormat("en-US", { maximumFractionDigits: digits }).format(v);
+export const pct = (v: number, d = 1) => `${(v * 100).toFixed(d)}%`;
+export const int = (v: number) => Math.round(v).toLocaleString("en-US");
+export const dec = (v: number, d = 3) => v.toFixed(d);
+export function compact(v: number): string {
+  const a = Math.abs(v);
+  if (a >= 1e9) return `${(v / 1e9).toFixed(2)}B`;
+  if (a >= 1e6) return `${(v / 1e6).toFixed(1)}M`;
+  if (a >= 1e3) return `${(v / 1e3).toFixed(1)}k`;
+  return `${Math.round(v)}`;
+}
+export const money = (v: number) => `€${compact(v)}`;

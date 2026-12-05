@@ -1,81 +1,69 @@
-import * as React from "react";
-import { cn } from "@/lib/utils";
+import clsx from "clsx";
 
-export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+export function PageHeader({ eyebrow, title, children, right }: { eyebrow?: string; title: string; children?: React.ReactNode; right?: React.ReactNode }) {
   return (
-    <div
-      className={cn(
-        "rounded-xl border border-border bg-card text-card-foreground shadow-card",
-        className,
-      )}
-      {...props}
-    />
+    <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="max-w-3xl">
+        {eyebrow && <div className="eyebrow mb-1.5 text-brand-soft">{eyebrow}</div>}
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-[28px]">{title}</h1>
+        {children && <p className="mt-2 text-sm leading-relaxed text-muted">{children}</p>}
+      </div>
+      {right}
+    </div>
   );
 }
 
-export function CardHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("flex flex-col gap-1 p-5 pb-2", className)} {...props} />;
+export function Card({ title, subtitle, children, className, right }: { title?: string; subtitle?: React.ReactNode; children: React.ReactNode; className?: string; right?: React.ReactNode }) {
+  return (
+    <section className={clsx("card card-pad min-w-0", className)}>
+      {(title || right) && (
+        <div className="mb-4 flex items-start justify-between gap-3">
+          <div>
+            {title && <h2 className="text-sm font-semibold">{title}</h2>}
+            {subtitle && <p className="mt-0.5 text-xs leading-relaxed text-muted">{subtitle}</p>}
+          </div>
+          {right}
+        </div>
+      )}
+      {children}
+    </section>
+  );
 }
 
-export function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
-  return <h3 className={cn("text-base font-semibold leading-tight", className)} {...props} />;
+export function Stat({ label, value, sub, tone = "default", hint }: { label: string; value: React.ReactNode; sub?: React.ReactNode; tone?: "default" | "churn" | "stay" | "brand" | "warn"; hint?: string }) {
+  const color = { default: "text-ink", churn: "text-churn", stay: "text-stay", brand: "text-brand-soft", warn: "text-warn" }[tone];
+  return (
+    <div className="card card-pad" title={hint}>
+      <div className="eyebrow">{label}</div>
+      <div className={clsx("tnum mt-2 text-2xl font-semibold tracking-tight sm:text-[28px]", color)}>{value}</div>
+      {sub && <div className="mt-1 text-xs leading-relaxed text-muted">{sub}</div>}
+    </div>
+  );
 }
 
-export function CardDescription({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {
-  return <p className={cn("text-sm text-muted-foreground", className)} {...props} />;
-}
-
-export function CardContent({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("p-5 pt-2", className)} {...props} />;
-}
-
-type BadgeVariant = "default" | "success" | "warning" | "danger" | "muted";
-
-const badgeStyles: Record<BadgeVariant, string> = {
-  default: "bg-primary/10 text-primary",
-  success: "bg-success/15 text-success",
-  warning: "bg-warning/15 text-warning-foreground",
-  danger: "bg-danger/15 text-danger",
-  muted: "bg-muted text-muted-foreground",
-};
-
-export function Badge({
-  variant = "default",
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLSpanElement> & { variant?: BadgeVariant }) {
+export function RiskBadge({ risk }: { risk: "High" | "Medium" | "Low" }) {
   return (
     <span
-      className={cn(
-        "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium",
-        badgeStyles[variant],
-        className,
+      className={clsx(
+        "inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold",
+        risk === "High" && "bg-churn/15 text-churn",
+        risk === "Medium" && "bg-warn/15 text-warn",
+        risk === "Low" && "bg-stay/15 text-stay",
       )}
-      {...props}
-    />
+    >
+      {risk}
+    </span>
   );
 }
 
-export function Button({
-  className,
-  variant = "primary",
-  ...props
-}: React.ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: "primary" | "outline" | "ghost";
-}) {
-  const variants = {
-    primary: "bg-primary text-primary-foreground hover:bg-primary-light shadow-sm",
-    outline: "border border-border bg-card hover:bg-accent",
-    ghost: "hover:bg-accent",
-  };
+export function ProbBar({ p, threshold }: { p: number; threshold?: number }) {
+  const color = p >= 0.6 ? "bg-churn" : threshold !== undefined && p >= threshold ? "bg-warn" : "bg-stay";
   return (
-    <button
-      className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-banking disabled:pointer-events-none disabled:opacity-50",
-        variants[variant],
-        className,
-      )}
-      {...props}
-    />
+    <div className="flex items-center gap-2">
+      <div className="relative h-1.5 w-20 overflow-hidden rounded-full bg-panel2">
+        <div className={clsx("h-full rounded-full", color)} style={{ width: `${Math.round(p * 100)}%` }} />
+      </div>
+      <span className="tnum w-10 text-right text-xs">{(p * 100).toFixed(0)}%</span>
+    </div>
   );
 }
